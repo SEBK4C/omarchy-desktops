@@ -45,7 +45,7 @@ scene.render.image_settings.color_mode = "RGB"
 scene.render.image_settings.color_depth = "8"
 scene.render.image_settings.compression = 15
 scene.eevee.taa_render_samples = 64
-scene.eevee.volumetric_tile_size = "8"
+scene.eevee.volumetric_tile_size = "16"
 scene.render.use_persistent_data = False
 
 # Embed PNG metadata attribution directly from Blender too

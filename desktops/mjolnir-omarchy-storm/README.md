@@ -4,9 +4,10 @@
 
 ## Files
 
-- [`mjolnir-omarchy-storm-4k.png`](mjolnir-omarchy-storm-4k.png) — Final `3840×2160` (4K) GPU render with subtle `sebk4c` attribution and embedded PNG metadata.
-- [`mjolnir-omarchy-storm.blend`](mjolnir-omarchy-storm.blend) — Full Blender `5.2.2 LTS` scene ready to inspect, relight, or re-render.
-- [`scripts/`](scripts/) — Step-by-step procedural Blender Python scripts used to construct and render the scene live (`step1_setup_and_head.py` through `step13_omarchy_green_edge_wire.py`, `mjolnir_geometry.py`, `render_impact.py`, and `render_4k.py`).
+- [`mjolnir-omarchy-storm-4k.png`](mjolnir-omarchy-storm-4k.png) — Final `3840×2160` (16:9 4K) GPU render with subtle `sebk4c` attribution and embedded PNG metadata.
+- [`mjolnir-omarchy-storm-9x10.png`](mjolnir-omarchy-storm-9x10.png) — Reframed `2160×2400` (9:10) edition with the 3D **OMARCHY** stone wordmark and dark-green EL wire resized cleanly to fit the 9:10 width ([preview](preview-9x10.jpg)).
+- [`mjolnir-omarchy-storm.blend`](mjolnir-omarchy-storm.blend) / [`mjolnir-omarchy-storm-9x10.blend`](mjolnir-omarchy-storm-9x10.blend) — Full Blender `5.2.2 LTS` scenes (16:9 and 9:10) ready to inspect, relight, or re-render.
+- [`scripts/`](scripts/) — Step-by-step procedural Blender Python scripts used to construct and render the scene live (`step1_setup_and_head.py` through `step14_aspect_9x10.py`, `mjolnir_geometry.py`, `render_impact.py`, and `render_4k.py`).
 
 ## Render Specs
 

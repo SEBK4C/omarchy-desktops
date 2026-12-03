@@ -8,8 +8,9 @@ Original 4K desktop wallpapers crafted for [Omarchy](https://omarchy.org), publi
 
 [![Mjölnir — Omarchy Storm (4K)](desktops/mjolnir-omarchy-storm/preview.jpg)](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png)
 
-- **4K Wallpaper (`3840×2160` PNG):** [mjolnir-omarchy-storm-4k.png](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png)
-- **Blender Source Scene (`.blend`):** [mjolnir-omarchy-storm.blend](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend)
+- **4K Wallpaper (`3840×2160` 16:9 PNG):** [mjolnir-omarchy-storm-4k.png](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png)
+- **9:10 Edition (`2160×2400` PNG):** [mjolnir-omarchy-storm-9x10.png](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.png)
+- **Blender Source Scenes (`.blend`):** [16:9](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) · [9:10](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.blend)
 - **Procedural Build Scripts:** [scripts/](desktops/mjolnir-omarchy-storm/scripts/)
 - **Creator:** **sebk4c** (`github.com/SEBK4C`) — attribution is embedded both subtly in the lower-right corner and in the PNG metadata (`Author`, `Creator`, `Copyright`, `Source`).
 
@@ -19,7 +20,8 @@ Original 4K desktop wallpapers crafted for [Omarchy](https://omarchy.org), publi
 
 | Desktop | Resolution | Blender File | Scripts | Preview |
 | --- | --- | --- | --- | --- |
-| [Mjölnir — Omarchy Storm](desktops/mjolnir-omarchy-storm/) | `3840×2160` (4K) | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) | [scripts/](desktops/mjolnir-omarchy-storm/scripts/) | [4K PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png) |
+| [Mjölnir — Omarchy Storm (16:9)](desktops/mjolnir-omarchy-storm/) | `3840×2160` (4K) | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) | [scripts/](desktops/mjolnir-omarchy-storm/scripts/) | [4K PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png) |
+| [Mjölnir — Omarchy Storm (9:10)](desktops/mjolnir-omarchy-storm/) | `2160×2400` (9:10) | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.blend) | [scripts/](desktops/mjolnir-omarchy-storm/scripts/) | [9:10 PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.png) |
 
 ---
 

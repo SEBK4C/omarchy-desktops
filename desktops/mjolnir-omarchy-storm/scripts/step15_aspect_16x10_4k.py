@@ -25,15 +25,9 @@ BASIN = "07 · Impact basin and ejecta"
 # Film coordinates use the lower-left image corner as their origin.
 # Each trunk starts at the end of one of the original rear channels.
 LANDSCAPE_DESCENTS = (
-    ("Magenta", 0, False, ((.16, .47), (.19, .40), (.14, .32), (.18, .24),
-                            (.13, .18), (.20, .09), (.16, -.025)),
-     ((.09, .31), (.04, .23), (.065, .16), (.014, .09))),
-    ("Coral", 0, True, ((.35, .43), (.38, .36), (.33, .29), (.39, .19),
-                        (.32, .13), (.37, .055), (.33, -.025)),
-     ((.31, .26), (.29, .20), (.24, .16), (.24, .10))),
-    ("Violet", 3, False, ((.80, .48), (.77, .39), (.83, .31), (.78, .23),
-                           (.85, .17), (.81, .08), (.87, -.025)),
-     ((.89, .30), (.92, .23), (.89, .19), (.96, .13))),
+    ("Magenta", 0, False, ((.16, .55), (.18, .49), (.15, .41), (.19, .36), (.165, .299))),
+    ("Coral", 0, True, ((.397, .53), (.37, .45), (.40, .37), (.375, .295), (.393, .233))),
+    ("Violet", 3, False, ((.78, .56), (.765, .48), (.81, .41), (.793, .35), (.822, .288))),
 )
 
 
@@ -49,10 +43,13 @@ class Edition:
     wordmark_width: float
     sky_scale: float
     descents: tuple
+    wordmark_depth: float = 1.0
+    wordmark_distance: float = 34.8
 
 
 LANDSCAPE = Edition("16x10_4k", 3840, 2400, 1152, 61.0, .018,
-                    .742, .88, .79, LANDSCAPE_DESCENTS)
+                    .708, 1.002, 1.09, LANDSCAPE_DESCENTS,
+                    wordmark_depth=10, wordmark_distance=31.0)
 
 
 class Ground:
@@ -77,35 +74,32 @@ class Ground:
         direction = (self.point(u, v, 1) - origin).normalized()
         hits = []
         for tree, world, inverse in self.surfaces:
-            location, _, _, _ = tree.ray_cast(inverse @ origin,
-                                              inverse.to_3x3() @ direction)
-            if location is not None:
-                hits.append(-(self.inverse @ world @ location).z)
-        if hits:
-            return min(hits)
-        # Match the crater's base plane where a ray leaves the sculpted mesh.
-        return -(self.inverse @ (origin - direction * origin.z / direction.z)).z
+            position, _, _, _ = tree.ray_cast(inverse @ origin, inverse.to_3x3() @ direction)
+            if position is not None:
+                hits.append(-(self.inverse @ world @ position).z)
+        return min(hits, default=None)
 
 
-def discharge_points(anchors, ground, rng, lift):
-    """Sample a jagged polyline and keep its filament above the rock faces."""
+def discharge_points(anchors, ground, rng, clearance=None):
+    """Sample a jagged polyline between the camera-space anchors."""
     result = []
     for index, (start, end) in enumerate(zip(anchors, anchors[1:])):
         du, dv, dd = (b - a for a, b in zip(start, end))
         length = hypot(du, dv)
         count = max(4, round(length / .0065))
-        bend = rng.uniform(-.014, .014)
+        bend = rng.uniform(-.011, .011)
         for sample in range(count):
             t = sample / count
-            jitter = (4 * t * (1 - t) * bend + rng.uniform(-.0037, .0037)) if sample else 0
+            jitter = (4 * t * (1 - t) * bend + rng.uniform(-.003, .003)) if sample else 0
             u = start[0] + t * du - jitter * dv / length
             v = start[1] + t * dv + jitter * du / length
             depth = start[2] + t * dd
-            if index or sample:
-                depth = min(depth, ground.depth(u, v) - lift)
+            if clearance is not None and (index or sample):
+                surface = ground.depth(u, v)
+                if surface is not None:
+                    depth = min(depth, surface - clearance)
             result.append(ground.point(u, v, depth))
-    u, v, depth = anchors[-1]
-    result.append(ground.point(u, v, min(depth, ground.depth(u, v) - lift)))
+    result.append(ground.point(*anchors[-1]))
     return result
 
 
@@ -138,43 +132,45 @@ def extend_discharge(scene, frame, edition):
     ground = Ground(scene, frame)
     group = bpy.data.collections[framing.STORM]
     rng = random.Random(4715)
-    for color, spline_index, first_point, route, branch_route in edition.descents:
+    for color, spline_index, first_point, route in edition.descents:
         prefix = f"Rear storm · {color}"
         core = group.objects[f"{prefix} filament"]
         corona = group.objects[f"{prefix} corona"]
         endpoint = core.data.splines[spline_index].points[0 if first_point else -1]
         origin = framing.film_coordinates(frame, ground.inverse @ core.matrix_world @ endpoint.co.xyz)
+        target_u, target_v = route[-1]
+        target_depth = ground.depth(target_u, target_v)
+        if target_depth is None:
+            raise RuntimeError(f"{color} impact target misses the basalt")
+        # Keep the approach clear of the crater walls. Only the final
+        # segment crosses the visible surface at the selected impact.
         trunk = [origin]
-        for index, (u, v) in enumerate(route):
-            depth = ground.depth(u, v)
-            # Pull the first exposed segment down from the cloud onto the rim.
-            trunk.append((u, v, depth - (.55 if index < 2 else .24)))
-        branch = [trunk[3], *((u, v, ground.depth(u, v) - .13) for u, v in branch_route)]
-        trunk_points = discharge_points(trunk, ground, rng, .22)
-        branch_points = discharge_points(branch, ground, rng, .12)
-        # A shorter fork above the rim echoes the fine filaments in the sky.
+        for u, v in route[:-1]:
+            fraction = (origin[1] - v) / (origin[1] - target_v)
+            depth = origin[2] + fraction * (target_depth - origin[2])
+            surface = ground.depth(u, v)
+            if surface is not None:
+                depth = min(depth, surface - 1.0)
+            trunk.append((u, v, depth))
+        trunk.append((target_u, target_v, target_depth - .22))
+        trunk_points = discharge_points(trunk, ground, rng, clearance=.72)
+        hit = ground.point(target_u, target_v, target_depth)
+        trunk_points.extend((hit, ground.point(target_u, target_v, target_depth + .44)))
         u, v, depth = trunk[1]
         sign = -1 if color == "Magenta" else 1
         air_fork = [
-            trunk[1], (u + sign * .035, v + .019, depth + .2),
-            (u + sign * .056, v + .008, depth + .4),
-            (u + sign * .081, v + .041, depth + .55),
+            trunk[1], (u + sign * .036, v - .019, depth + .15),
+            (u + sign * .060, v - .012, depth + .28),
+            (u + sign * .080, v - .058, depth + .44),
         ]
-        air_points = discharge_points(air_fork, ground, rng, .17)
+        air_points = discharge_points(air_fork, ground, rng)
         for obj in (core, corona):
-            append_spline(obj, trunk_points, max(endpoint.radius, .38), .24)
-            append_spline(obj, branch_points, .35, .046)
-            append_spline(obj, air_points, .32, .055)
+            append_spline(obj, trunk_points, max(endpoint.radius, .38), .22)
+            append_spline(obj, air_points, .33, .045)
         tint = corona.data.materials[0].diffuse_color[:3]
-        for index in (2, 3, 4, 5, 6):
-            u, v, _ = trunk[index]
-            if index == 6:
-                v = min(v, .043)
-            point = ground.point(u, v, ground.depth(u, v) - .25) + Vector((0, 0, .31))
-            illuminate(group, f"{prefix} · basalt bounce {index}", tint, point,
-                       34 if index < 5 else 27, .49, 3.8)
-        print(f"{color} rear discharge from ({origin[0]:.3f}, {origin[1]:.3f}) "
-              f"to film y={route[-1][1]:.3f}", flush=True)
+        illuminate(group, f"{prefix} · basalt impact", tint, trunk_points[-3] + Vector((0, 0, .17)),
+                   49, .43, 3.6)
+        print(f"{color} rear discharge enters basalt at film y={target_v:.3f}", flush=True)
 
 
 def fit_wordmark(scene, frame, edition):
@@ -190,17 +186,34 @@ def fit_wordmark(scene, frame, edition):
     for glyph in glyphs:
         glyph.parent = placement
         glyph.matrix_basis = Matrix.Identity(4)
+    if edition.wordmark_depth != 1.0:
+        original_depth = glyphs[0].data.extrude
+        extension = original_depth * (edition.wordmark_depth - 1)
+        for glyph in glyphs:
+            glyph.data.extrude *= edition.wordmark_depth
+            glyph.location.z -= extension
+        for wire in wires:
+            wire.location.z += extension
+        # The packed green edge spill samples the local coordinates of the
+        # original front bevel. Move its depth threshold with that bevel.
+        material = glyphs[0].data.materials[0]
+        spill = next(node for node in material.node_tree.nodes
+                     if node.label == "Fade the green spill across the bevel")
+        spill.inputs["From Min"].default_value += extension
+        spill.inputs["From Max"].default_value += extension
+        print(f"Stone extrusion setting: {original_depth:.3f} → {glyphs[0].data.extrude:.3f}", flush=True)
+
     center_x, center_y, scale = .5, edition.wordmark_center, .6
     camera = scene.camera.matrix_world.copy()
     for _ in range(7):
         placement.matrix_world = (camera
-                                  @ Matrix.Translation(framing.film_point(frame, center_x, center_y, 34.8))
+                                  @ Matrix.Translation(framing.film_point(frame, center_x, center_y, edition.wordmark_distance))
                                   @ Matrix.Scale(scale, 4))
         x0, x1, y0, y1 = framing.projected_bounds(scene, glyphs + wires)
         center_x += .5 - (x0 + x1) / 2
         center_y += edition.wordmark_center - (y0 + y1) / 2
         scale *= edition.wordmark_width / (x1 - x0)
-    if not (0 < x0 < x1 < 1 and 0 < y0 < y1 < 1):
+    if edition.wordmark_width < 1 and not (0 < x0 < x1 < 1 and 0 < y0 < y1 < 1):
         raise RuntimeError("Wordmark extends past the frame")
     print(f"OMARCHY bounds: x={x0:.3f}–{x1:.3f}, y={y0:.3f}–{y1:.3f}", flush=True)
 
@@ -212,7 +225,7 @@ def fit_sky(scene, old_camera, old_frame, frame, edition):
 
     def remap(local):
         u, v, depth = framing.film_coordinates(old_frame, local)
-        return framing.film_point(frame, .5 + edition.wordmark_width * (u - .5),
+        return framing.film_point(frame, .5 + min(edition.wordmark_width, 1.0) * (u - .5),
                                   edition.wordmark_center + edition.sky_scale * (v - .766), depth)
 
     for obj in group.objects:

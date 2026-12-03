@@ -9,7 +9,7 @@
 | 16:10 4K | `3840×2400` | [PNG](mjolnir-omarchy-storm-16x10-4k.png) | [`1920×1200` JPG](preview-16x10.jpg) | [`.blend`](mjolnir-omarchy-storm-16x10.blend) | [step 15](scripts/step15_aspect_16x10_4k.py) |
 | iPhone | `1320×2868` | [PNG](mjolnir-omarchy-storm-iphone.png) | [`660×1434` JPG](preview-iphone.jpg) | [`.blend`](mjolnir-omarchy-storm-iphone.blend) | [step 16](scripts/step16_aspect_iphone.py) |
 
-In both editions, the rear magenta, coral, and violet lightning forks behind the stone OMARCHY wordmark and crosses the basalt to the bottom edge. The iPhone edition reserves the top of the composition for the lock screen clock. Both PNGs include embedded metadata and a subtle lower-right attribution.
+In both editions, the rear magenta, coral, and violet lightning forks behind the stone OMARCHY wordmark, strikes the basalt, and disappears beneath the rock at each impact point. The 16:10 edition brings the wordmark to the frame edges and extends the stone extrusion tenfold behind the front bevel. The iPhone edition reserves the top of the composition for the lock screen clock. Both PNGs include embedded metadata and a subtle lower-right attribution.
 
 ## Original files
 

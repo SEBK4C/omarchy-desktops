@@ -10,7 +10,9 @@ Original 4K desktop wallpapers crafted for [Omarchy](https://omarchy.org), publi
 
 - **4K Wallpaper (`3840×2160` 16:9 PNG):** [mjolnir-omarchy-storm-4k.png](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png)
 - **9:10 Edition (`2160×2400` PNG):** [mjolnir-omarchy-storm-9x10.png](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.png)
-- **Blender Source Scenes (`.blend`):** [16:9](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) · [9:10](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.blend)
+- **16:10 4K Edition (`3840×2400` PNG)** — [Full-size wallpaper](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-16x10-4k.png) · [JPG preview](desktops/mjolnir-omarchy-storm/preview-16x10.jpg)
+- **iPhone Edition (`1320×2868` PNG)** — [Full-size wallpaper](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-iphone.png) · [JPG preview](desktops/mjolnir-omarchy-storm/preview-iphone.jpg)
+- **Blender Source Scenes (`.blend`):** [16:9](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) · [9:10](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.blend) · [16:10](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-16x10.blend) · [iPhone](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-iphone.blend)
 - **Procedural Build Scripts:** [scripts/](desktops/mjolnir-omarchy-storm/scripts/)
 - **Creator:** **sebk4c** (`github.com/SEBK4C`) — attribution is embedded both subtly in the lower-right corner and in the PNG metadata (`Author`, `Creator`, `Copyright`, `Source`).
 
@@ -18,10 +20,12 @@ Original 4K desktop wallpapers crafted for [Omarchy](https://omarchy.org), publi
 
 ## Desktops Index
 
-| Desktop | Resolution | Blender File | Scripts | Preview |
+| Desktop | Resolution | Blender File | Scripts | Wallpaper |
 | --- | --- | --- | --- | --- |
 | [Mjölnir — Omarchy Storm (16:9)](desktops/mjolnir-omarchy-storm/) | `3840×2160` (4K) | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm.blend) | [scripts/](desktops/mjolnir-omarchy-storm/scripts/) | [4K PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-4k.png) |
 | [Mjölnir — Omarchy Storm (9:10)](desktops/mjolnir-omarchy-storm/) | `2160×2400` (9:10) | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.blend) | [scripts/](desktops/mjolnir-omarchy-storm/scripts/) | [9:10 PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-9x10.png) |
+| [Mjölnir — Omarchy Storm (16:10 4K)](desktops/mjolnir-omarchy-storm/) | `3840×2400` | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-16x10.blend) | [step 15](desktops/mjolnir-omarchy-storm/scripts/step15_aspect_16x10_4k.py) | [16:10 PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-16x10-4k.png) |
+| [Mjölnir — Omarchy Storm (iPhone)](desktops/mjolnir-omarchy-storm/) | `1320×2868` | [`.blend`](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-iphone.blend) | [step 16](desktops/mjolnir-omarchy-storm/scripts/step16_aspect_iphone.py) | [iPhone PNG](desktops/mjolnir-omarchy-storm/mjolnir-omarchy-storm-iphone.png) |
 
 ---
 
